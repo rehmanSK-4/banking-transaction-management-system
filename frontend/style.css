@@ -1,0 +1,393 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+#account-details,
+#transaction-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.account-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #172554;
+    color: white;
+    border-radius: 12px;
+}
+
+.account-card p {
+    margin-top: 15px;
+    color: #cbd5e1;
+}
+
+.account-card h2,
+.account-card h3 {
+    margin-top: 8px;
+}
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.summary-card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.summary-card h3 {
+    font-size: 22px;
+    color: #172554;
+}
+#transaction-history {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334155;
+}
+.filter-section {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.filter-section select {
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-left: 10px;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #172554;
+    color: white;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#deposit-section {
+    margin-top: 25px;
+}
+
+#deposit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+#deposit-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#deposit-form button {
+    padding: 10px;
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#deposit-form button:hover {
+    background-color: #334155;
+}
+
+#deposit-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#withdraw-section {
+    margin-top: 25px;
+}
+
+#withdraw-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+#withdraw-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#withdraw-form button {
+    padding: 10px;
+    background-color: #b91c1c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#withdraw-form button:hover {
+    background-color: #991b1b;
+}
+
+#withdraw-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+
+#transfer-section {
+    margin-top: 25px;
+}
+
+#transfer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+#transfer-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#transfer-form button {
+    padding: 10px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#transfer-form button:hover {
+    background-color: #1d4ed8;
+}
+
+#transfer-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#account-selector {
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+#account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+#account-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#account-form button {
+    padding: 10px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#account-form button:hover {
+    background-color: #115e59;
+}
+
+#account-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+/* Transaction table improvements */
+
+table {
+    min-width: 650px;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+    transition: background-color 0.2s ease;
+}
+
+th {
+    white-space: nowrap;
+}
+
+td {
+    color: #475569;
+    font-size: 14px;
+}
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    #account-details,
+    #transaction-summary,
+    #transaction-history {
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h3 {
+        font-size: 18px;
+    }
+
+    #deposit-form,
+    #withdraw-form,
+    #transfer-form,
+    #account-form {
+        max-width: 100%;
+    }
+
+    .pagination {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
+    }
+}
+/* Form interaction improvements */
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+#deposit-form button,
+#withdraw-form button,
+#transfer-form button,
+#account-form button {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#deposit-form button:hover,
+#withdraw-form button:hover,
+#transfer-form button:hover,
+#account-form button:hover {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+/* Banking operation cards */
+
+#deposit-section,
+#withdraw-section,
+#transfer-section,
+#account-selector {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#deposit-section h2,
+#withdraw-section h2,
+#transfer-section h2,
+#account-selector h2 {
+    margin-bottom: 20px;
+}
